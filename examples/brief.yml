@@ -1,0 +1,26 @@
+name: Winter Sweaters, January
+objective: Sell through the cable knit sweaters before the season ends
+product: Cable knit sweater, 4 colours
+audience: Men 24 to 40 in north Indian cities who buy clothes online two or three times a year
+
+facts:                      # only what is on the product page
+  - 100% cotton
+  - three rope cables knitted into the front
+  - regular fit, sizes M to XXL
+offer: Buy 2, Get 1 Free
+
+start: 2027-01-08
+end: 2027-01-31
+currency: INR
+budget: 60000
+channels:                   # percent, must add up to 100
+  Meta ads: 70
+  Instagram organic: 10
+  WhatsApp: 20
+
+must_avoid:
+  - delivery dates
+  - reviews or ratings
+measure:
+  - Orders that were not cancelled, per campaign, against spend
+  - Share of prepaid orders

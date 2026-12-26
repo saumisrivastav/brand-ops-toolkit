@@ -1,0 +1,8 @@
+Name,Financial Status,Total,Lineitem name,Note Attributes,Cancelled at,Payment Method,Refunded Amount
+#1001,paid,2300,Cable Sweater - M,"utm_source: meta
+utm_campaign: winter_sweaters",,Razorpay,0
+#1001,,,Cable Sweater - L,,,,
+#1002,pending,2300,Cable Sweater - L,utm_campaign: winter_sweaters,,Cash on Delivery (COD),0
+#1003,voided,4600,Cable Sweater - L,utm_campaign: winter_sweaters,2027-01-14 10:02:00 +0530,Cash on Delivery (COD),0
+#1004,paid,1550,Jogger - M,utm_campaign: joggers,,Razorpay,0
+#1005,paid,1550,Jogger - L,,,Razorpay,0

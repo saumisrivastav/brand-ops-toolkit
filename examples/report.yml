@@ -1,0 +1,11 @@
+# utm_campaign in your ad links -> campaign name in Ads Manager.
+utm_campaigns:
+  winter_sweaters: Winter Sweaters
+  joggers: Joggers
+
+thresholds:                 # leave any out to use the default
+  spend_without_purchase: 1000
+  min_ctr: 0.8              # percent
+  max_frequency: 3
+  min_impressions: 100
+  roas_drop: 25             # percent, against the previous period

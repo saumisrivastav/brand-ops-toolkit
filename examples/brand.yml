@@ -1,0 +1,33 @@
+# One file per brand. `check` and `brief` both read it.
+name: Northloom
+
+voice:                      # used by `check --deep` and nothing else
+  is: calm, specific, a little dry. Talks about cloth, cut and use
+  is_not: excited, salesy, full of adjectives, slang
+  example: "The cables are knitted in, not printed. Wear it untucked."
+
+words:                      # word or phrase: what to use instead (empty = just drop it)
+  tee: t-shirt
+  super soft: soft
+  elevate:
+  must-have:
+  game-changer:
+  premium quality:
+
+offers:                     # approved wordings, exactly as they may appear
+  - Buy 2, Get 1 Free
+  - Take 3. Pay for 2.
+
+prices: false               # false flags every price and discount figure
+
+proven:                     # claims you can back up, word for word
+  - 100% cotton
+  - free shipping on prepaid orders
+
+claims:                     # extra patterns to flag, on top of the built-in ones
+  delivery: "same[- ]day|next[- ]day|delivered (?:by|in) \\d+"
+
+limits:
+  exclamations: 1
+  emoji: 1
+  sentence_words: 28

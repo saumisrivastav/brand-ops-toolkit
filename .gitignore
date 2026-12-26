@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+out/
+# exports can hold customer details
+*.csv
+!examples/*.csv
+.DS_Store

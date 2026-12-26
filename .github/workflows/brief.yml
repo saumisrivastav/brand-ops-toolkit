@@ -1,0 +1,49 @@
+# Run from the Actions tab. The brief shows on the run page and as a download.
+name: Campaign brief
+
+on:
+  workflow_dispatch:
+    inputs:
+      file:
+        description: Path of the brief input in this repo
+        default: examples/brief.yml
+      outline:
+        description: Dates and budget only (no key needed)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  brief:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      MODEL_PROVIDER: ${{ vars.MODEL_PROVIDER || 'gemini' }}
+      TEXT_MODEL: ${{ vars.TEXT_MODEL }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - name: Write the brief
+        env:
+          FILE: ${{ inputs.file }}
+          OUTLINE: ${{ inputs.outline }}
+        run: |
+          args=("$FILE" --brand examples/brand.yml -o brief.md)
+          if [ "$OUTLINE" = true ]; then args+=(--outline); fi
+          python -m brandops brief "${args[@]}"
+      - if: always()
+        run: if [ -f brief.md ]; then cat brief.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: brief
+          path: brief.md
+          if-no-files-found: ignore
